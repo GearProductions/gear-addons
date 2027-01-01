@@ -1,0 +1,14 @@
+[package]
+name = "gear-addon-tone-curve"
+description = "An example add-on: a Tone Curve node, and its panel in Gear Comp and Gear View"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+gear-addon-live = { path = "../../crates/gear-addon-live", features = ["panels"] }
+
+[dev-dependencies]
+gear-addon-live = { path = "../../crates/gear-addon-live", features = ["host-egui-036", "host-egui-037"] }
+egui-036 = { package = "egui", version = "0.36.2" }

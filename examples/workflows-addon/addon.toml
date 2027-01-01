@@ -1,0 +1,18 @@
+manifest = 1
+
+[addon]
+category = "presets"
+id = "example.workflows"
+name = "Example workflows"
+version = "1.0.0"
+publisher = "Example"
+description = "One workflow file, to show a data add-on."
+license = "MIT"
+source = "https://example.org/example-workflows"
+
+# A folder of data for the slot an application calls "workflows". No `apps`: every application
+# that has such a slot takes it.
+[[provides]]
+kind = "data"
+slot = "workflows"
+path = "data/workflows"

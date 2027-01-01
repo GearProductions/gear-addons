@@ -1,0 +1,23 @@
+manifest = 1
+
+[addon]
+category = "pipeline"
+id = "example.helper"
+name = "Example helper"
+version = "0.1.0"
+publisher = "Example"
+description = "A program run in its own process, to show a helper add-on."
+license = "MIT"
+source = "https://example.org/example-helper"
+
+# The program an application starts and speaks to over its standard input and output. `slot`
+# is the place of the application it fills.
+[[provides]]
+kind = "helper"
+slot = "example.echo"
+[provides.files]
+windows-x86_64 = "bin/gear-addon-helper.exe"
+linux-x86_64 = "bin/gear-addon-helper"
+linux-aarch64 = "bin/gear-addon-helper"
+macos-aarch64 = "bin/gear-addon-helper"
+macos-x86_64 = "bin/gear-addon-helper"

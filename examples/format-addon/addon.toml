@@ -1,0 +1,28 @@
+manifest = 1
+
+[addon]
+category = "formats"
+id = "example.format"
+name = "Example format"
+version = "0.1.0"
+publisher = "Example"
+description = "A format library, to show a format add-on."
+license = "Proprietary"
+# no source: the add-on is binary only, and applications say so to their users
+source = ""
+
+# The lowest version of each application the library works with.
+[requires]
+gear-comp = "0.3.0"
+
+# One library per platform, for the applications that host the format plugin interface.
+# A package may hold one platform's library only: its name then carries the platform.
+[[provides]]
+kind = "format"
+apps = ["gear-comp", "gear-view"]
+[provides.files]
+windows-x86_64 = "bin/example_format.dll"
+linux-x86_64 = "bin/libexample_format.so"
+linux-aarch64 = "bin/libexample_format.so"
+macos-aarch64 = "bin/libexample_format.dylib"
+macos-x86_64 = "bin/libexample_format.dylib"

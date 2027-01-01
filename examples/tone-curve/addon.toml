@@ -1,0 +1,60 @@
+manifest = 1
+
+[addon]
+category = "image"
+id = "example.tone-curve"
+name = "Tone Curve"
+version = "0.1.0"
+publisher = "Example"
+description = "A tone curve with a live preview: a node in Gear Comp, a panel in Gear Comp and Gear View."
+license = "Apache-2.0"
+source = "https://github.com/GearProductions/gear-addons"
+
+[[provides]]
+kind = "program"
+apps = ["gear-comp", "gear-view"]
+[provides.files]
+windows-x86_64 = "bin/gear-addon-tone-curve.exe"
+linux-x86_64 = "bin/gear-addon-tone-curve"
+
+[[provides.node]]
+id = "curve"
+name = "Tone Curve"
+description = "Changes the tones of a picture along a curve, in a log of its light. Draw the curve in the add-on's panel."
+menu = "Color"
+inputs = ["Source"]
+pointwise = true
+
+[[provides.node.setting]]
+id = "points"
+name = "Curve"
+kind = "text"
+hint = "The curve's points"
+default = ""
+hidden = true
+
+[[provides.node.setting]]
+id = "mix"
+name = "Mix"
+kind = "number"
+hint = "How much of the curve is applied"
+default = 1.0
+min = 0.0
+max = 1.0
+
+[[provides.panel]]
+id = "curve"
+name = "Tone Curve"
+size = [420, 640]
+
+[[provides.command]]
+id = "preset"
+name = "Set a curve"
+summary = "Set the curve of the selected node or the preview to a named shape"
+changes = true
+
+[[provides.command.setting]]
+id = "shape"
+name = "Shape"
+kind = "choice"
+options = ["Straight", "Contrast", "Faded", "Negative"]

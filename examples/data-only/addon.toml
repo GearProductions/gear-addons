@@ -1,0 +1,15 @@
+manifest = 1
+
+[addon]
+id = "example.game-maps"
+name = "Game Maps"
+category = "presets"
+version = "1.0.0"
+publisher = "Example"
+license = "MIT"
+
+[[provides]]
+kind = "data"
+apps = ["gear-texture"]
+slot = "gear-texture.export"
+path = "exports"

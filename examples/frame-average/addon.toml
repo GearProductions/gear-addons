@@ -1,0 +1,20 @@
+manifest = 1
+
+[addon]
+category = "image"
+id = "example.frame-average"
+name = "Frame Average"
+version = "0.1.0"
+publisher = "Example"
+description = "Averages the frames of a clip over time: less noise, longer motion blur. An example of a job."
+license = "Apache-2.0"
+source = "https://github.com/GearProductions/gear-addons"
+
+[[provides]]
+kind = "program"
+[provides.files]
+windows-x86_64 = "bin/gear-addon-frame-average.exe"
+linux-x86_64 = "bin/gear-addon-frame-average"
+[provides.jobs]
+name = "Frame Average"
+description = "Averages the frames of a clip over time"

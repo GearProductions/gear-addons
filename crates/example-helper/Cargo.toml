@@ -1,0 +1,11 @@
+[package]
+name = "gear-addon-helper"
+description = "A helper program in a few lines, and the tests of the application's side against it"
+version = "0.7.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+gear-addon = { path = "../gear-addon", features = ["helper"] }
+serde_json = "1"

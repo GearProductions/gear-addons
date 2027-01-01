@@ -1,0 +1,15 @@
+manifest = 1
+
+[addon]
+category = "pipeline"
+id = "example.scripts"
+name = "Example scripts"
+version = "1.0.0"
+publisher = "Example"
+description = "One script, to show a scripts add-on."
+license = "MIT"
+source = "https://example.org/example-scripts"
+
+[[provides]]
+kind = "scripts"
+path = "scripts"

@@ -1,0 +1,37 @@
+[package]
+name = "gear-addon-cli"
+description = "The command-line tool gear-addon packages, installs and checks add-ons and runs their commands and jobs"
+version = "0.7.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[[bin]]
+name = "gear-addon"
+path = "src/main.rs"
+
+# A program with commands and jobs that crash, hang and lie for the tests.
+[[bin]]
+name = "gear-addon-test-program"
+path = "test-program/main.rs"
+required-features = ["test-program"]
+
+[features]
+test-program = ["gear-addon-live/panels"]
+
+[dependencies]
+gear-addon = { path = "../gear-addon" }
+gear-addon-live = { path = "../gear-addon-live", features = ["host"] }
+serde_json = "1"
+
+[[test]]
+name = "jobs"
+required-features = ["test-program"]
+
+[[test]]
+name = "job_commands"
+required-features = ["test-program"]
+
+[[test]]
+name = "commands"
+required-features = ["test-program"]
